@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YANG FAN — About 排版预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f3;color:#222;font-family:Arial,"PingFang SC",sans-serif}.preview-bar{padding:20px 28px;border-bottom:1px solid #dededb;background:#fff;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}.preview-bar strong{font-size:14px;letter-spacing:.015em}.preview-bar p{margin:6px 0 0;font-size:11px;color:#777}.preview-actions{display:flex;align-items:center;gap:6px}.preview-actions button,.preview-actions a{border:1px solid #dededb;background:#fff;color:#333;font:12px inherit;padding:9px 12px;border-radius:5px;text-decoration:none;cursor:pointer}.preview-actions button.active{background:#222;color:#fff;border-color:#222}.preview-wrap{max-width:1680px;margin:24px auto;padding:0 20px}.preview-stage{position:relative;overflow:hidden;background:#fff;border:1px solid #e2e2df;border-radius:10px;box-shadow:0 8px 32px #00000006;margin:auto}iframe{border:0;display:block;transform-origin:top left;background:#fff}.preview-note{font-size:11px;color:#777;text-align:center;line-height:1.7;padding:15px 12px 24px}.preview-test{display:block;font-size:10px;color:#888;margin-top:5px}.preview-warning{color:#9b3b24}@media(max-width:600px){.preview-bar{padding:16px}.preview-wrap{padding:0 10px;margin:16px auto}.preview-actions button,.preview-actions a{font-size:11px;padding:8px 10px}}
+</style>
+</head>
+<body>
+<header class="preview-bar"><div><strong>YANG FAN / ABOUT — OUTSIDE OF WORK</strong><p>修改版预览 · 未更新线上原站</p></div><div class="preview-actions"><button type="button" data-width="1440" class="active">桌面</button><button type="button" data-width="390">手机</button><a href="./about.html#outside-of-work" target="_blank" rel="noopener">完整 About ↗</a></div></header>
+<main class="preview-wrap"><div class="preview-stage"><iframe id="preview" title="About 页面生活兴趣区预览" src="./about.html"></iframe></div></main>
+<div class="preview-note">6 张原有照片在同一个框内轮播 · 两张封面已替换 · 原有音乐与社交入口保留<span id="test-result" class="preview-test">正在检查排版…</span></div>
+<script>
+(() => {
+  const frame = document.getElementById('preview');
+  const stage = document.querySelector('.preview-stage');
+  const wrap = document.querySelector('.preview-wrap');
+  const testResult = document.getElementById('test-result');
+  let width = 1440;
+  let ready = false;
+  let checking = false;
+  let renderVersion = 0;
+  async function render() {
+    if (!ready || checking) return;
+    const version = ++renderVersion;
+    const available = wrap.clientWidth - parseFloat(getComputedStyle(wrap).paddingLeft) - parseFloat(getComputedStyle(wrap).paddingRight);
+    const scale = Math.min(1, available / width);
+    frame.style.width = width + 'px';
+    frame.style.height = '1px';
+    await nextFrame();
+    await new Promise(resolve => frame.contentWindow.requestAnimationFrame(resolve));
+    if (version !== renderVersion || checking) return;
+    const doc = frame.contentDocument;
+    const height = Math.ceil(doc.documentElement.scrollHeight);
+    frame.style.height = height + 'px';
+    frame.style.transform = `scale(${scale})`;
+    stage.style.width = (width * scale + 2) + 'px';
+    stage.style.height = (height * scale + 2) + 'px';
+  }
+  const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
+  async function checkLayouts() {
+    const doc = frame.contentDocument;
+    const failures = [];
+    checking = true;
+    frame.style.opacity = '0';
+    for (const viewport of [1440, 900, 390]) {
+      frame.style.width = viewport + 'px';
+      await nextFrame();
+      await new Promise(resolve => frame.contentWindow.requestAnimationFrame(resolve));
+      await nextFrame();
+      const grid = doc.querySelector('.life-grid');
+      const bounds = grid.getBoundingClientRect();
+      const tiles = [...grid.querySelectorAll('.life-tile')].map(el => el.getBoundingClientRect());
+      if (doc.documentElement.scrollWidth > viewport + 1) failures.push(viewport + 'px 横向溢出(' + doc.documentElement.scrollWidth + '/' + doc.documentElement.clientWidth + '/' + frame.contentWindow.innerWidth + '): ' + [...doc.querySelectorAll('body *')].filter(el => { const r=el.getBoundingClientRect(); return r.right > viewport+1 && r.width > 0 && !el.closest('.life-tile'); }).map(el => el.className || el.tagName).slice(0,5).join(','));
+      for (const rect of tiles) if (rect.left < bounds.left - 1 || rect.right > bounds.right + 1 || rect.height < 100) failures.push(viewport + 'px 卡片越界');
+      for (let i = 0; i < tiles.length; i++) for (let j = i + 1; j < tiles.length; j++) {
+        const a = tiles[i], b = tiles[j];
+        if (Math.min(a.right,b.right) - Math.max(a.left,b.left) > 1 && Math.min(a.bottom,b.bottom) - Math.max(a.top,b.top) > 1) failures.push(viewport + 'px 卡片重叠');
+      }
+    }
+    checking = false;
+    frame.style.opacity = '1';
+    render();
+    testResult.textContent = failures.length ? '排版检查：' + [...new Set(failures)].join('；') : '排版检查通过：1440px / 900px / 390px · 无卡片重叠或横向溢出';
+    testResult.classList.toggle('preview-warning', failures.length > 0);
+  }
+  frame.addEventListener('load', () => {
+    const doc = frame.contentDocument;
+    const style = doc.createElement('style');
+    style.textContent = '.about-hero,.about-toolkit,.site-footer,.sound-control{display:none!important}.about-interests{padding:36px var(--pad) 44px!important;border:0!important;opacity:1!important;transform:none!important}.about-interests h2{margin-bottom:38px!important;font-size:48px!important}.about-main{padding-top:96px!important}.site-header{background:#fff!important}.site-header .identity{gap:10px}@media(max-width:600px){.about-interests h2{font-size:27px!important;margin-bottom:26px!important}.about-main{padding-top:82px!important}.about-interests{padding:24px 12px 30px!important}.site-header .identity span{font-size:10px;padding:8px}.site-header .identity strong{font-size:15px}}';
+    doc.head.appendChild(style);
+    doc.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    ready = true;
+    render();
+    checkLayouts();
+  });
+  document.querySelectorAll('[data-width]').forEach(button => button.addEventListener('click', () => {
+    width = Number(button.dataset.width);
+    document.querySelectorAll('[data-width]').forEach(el => el.classList.toggle('active', el === button));
+    render();
+  }));
+  let lastWidth = 0;
+  new ResizeObserver(entries => {
+    const nextWidth = entries[0].contentRect.width;
+    if (nextWidth !== lastWidth) { lastWidth = nextWidth; render(); }
+  }).observe(wrap);
+})();
+</script>
+</body>
+</html>

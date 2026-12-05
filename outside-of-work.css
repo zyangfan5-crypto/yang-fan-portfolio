@@ -1,0 +1,113 @@
+/* Scoped About-page update: original shared styles remain unchanged. */
+.about-page #outside-of-work { scroll-margin-top: 110px; }
+.about-interests .life-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(180px, 30%) minmax(0, 1fr);
+  height: clamp(540px, 50vw, 850px);
+  gap: 14px;
+}
+.about-interests .life-tile { position: relative; min-width: 0; overflow: hidden; border-radius: 8px; background: #ededeb; isolation: isolate; }
+.life-carousel { grid-column: 1; grid-row: 1 / 3; touch-action: pan-y; }
+.life-slides, .life-slide { position: absolute; inset: 0; }
+.life-slide { margin: 0; opacity: 0; visibility: hidden; transition: opacity .75s ease, visibility .75s; }
+.life-slide.is-active { opacity: 1; visibility: visible; }
+.life-slide img { width: 100%; height: 100%; object-fit: cover; }
+.life-slide:nth-child(3) img { object-position: 50% 38%; }
+.life-carousel::after { content: ""; position: absolute; inset: auto 0 0; height: 20%; background: linear-gradient(transparent, rgba(0,0,0,.38)); pointer-events: none; z-index: 1; }
+.life-label { position: absolute; top: 16px; left: 16px; z-index: 3; color: #252624; background: rgba(255,255,255,.93); border-radius: 3px; padding: 8px 10px; font-size: 10px; line-height: 1; letter-spacing: .035em; font-weight: 500; white-space: nowrap; }
+.life-app-icon { position: absolute; top: 16px; right: 16px; z-index: 3; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 11px; }
+.life-photos-icon { background: #fff; }
+.life-photos-icon svg { width: 34px; height: 34px; }
+.life-carousel button { -webkit-tap-highlight-color: transparent; cursor: pointer; font-family: inherit; }
+.life-arrow { position: absolute; z-index: 3; top: calc(50% - 22px); display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.4); border-radius: 50%; color: #fff; background: rgba(0,0,0,.25); backdrop-filter: blur(8px); font-size: 33px; line-height: 1; opacity: 0; transition: opacity .2s, background .2s; }
+.life-arrow-prev { left: 18px; }
+.life-arrow-next { right: 18px; }
+.life-carousel:hover .life-arrow, .life-carousel:focus-within .life-arrow { opacity: 1; }
+.life-arrow:hover { background: rgba(0,0,0,.48); }
+.life-carousel-bar { position: absolute; z-index: 3; left: 18px; right: 18px; bottom: 18px; display: flex; align-items: center; justify-content: space-between; color: #fff; }
+.life-pause { display: grid; place-items: center; flex: 0 0 32px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,.38); background: rgba(0,0,0,.28); color: #fff; font-size: 14px; }
+.life-dots { display: flex; align-items: center; gap: 0; padding: 2px 6px; border-radius: 30px; background: rgba(0,0,0,.16); }
+.life-dots button { position: relative; display: block; width: 24px; height: 28px; padding: 0; background: transparent; border: 0; }
+.life-dots button::after { content: ""; position: absolute; width: 8px; height: 8px; left: 8px; top: 10px; border-radius: 50%; background: rgba(255,255,255,.46); transition: background .25s, transform .25s; }
+.life-dots button.is-active::after { background: #fff; transform: scale(1.25); }
+.life-count { min-width: 52px; text-align: right; font-variant-numeric: tabular-nums; font-size: 10px; letter-spacing: .02em; text-shadow: 0 1px 4px #000; }
+.life-album { grid-column: 2; grid-row: 1 / 3; display: flex; flex-direction: column; padding: 16px; color: #fff; }
+.life-album-ambient { position: absolute; z-index: -2; inset: -15%; width: 130%; max-width: none; height: 130%; object-fit: cover; filter: blur(32px) saturate(.85); transform: scale(1.05); }
+.life-album::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, rgba(20,12,23,.05) 0%, rgba(20,12,23,.32) 42%, rgba(16,12,18,.92) 100%); }
+.life-album-top { height: 58px; flex: 0 0 58px; }
+.life-music-icon { color: #0a8a55; background: #fff; font-size: 30px; }
+.life-album-art { width: 100%; aspect-ratio: 1; flex: 0 0 auto; overflow: hidden; border-radius: 4px; box-shadow: 0 14px 35px rgba(0,0,0,.18); }
+.life-album-art img { width: 100%; height: 100%; object-fit: contain; transition: transform .6s ease; }
+.life-album:hover .life-album-art img { transform: scale(1.025); }
+.life-album-copy { margin-top: auto; padding-top: 26px; }
+.life-eyebrow { display: block; color: rgba(255,255,255,.75); font-size: 9px; letter-spacing: .12em; margin-bottom: 14px; }
+.life-album-copy h3 { margin: 0 0 12px; font-size: clamp(28px, 2.5vw, 45px); line-height: 1.1; letter-spacing: -.045em; font-weight: 600; }
+.life-album-copy p { margin: 0; color: rgba(255,255,255,.76); font-size: 12px; line-height: 1.6; }
+.life-album-action { display: flex; justify-content: space-between; align-items: center; margin-top: 26px; padding: 16px 0 3px; border-top: 1px solid rgba(255,255,255,.26); font-size: 12px; }
+.life-album-action > span { font-size: 19px; }
+.life-video { grid-column: 3; grid-row: 1; color: #222; }
+.life-bilibili-icon { color: #fff; background: #f17a9d; }
+.life-bilibili-icon svg { width: 30px; height: 30px; }
+.life-video-bottom { position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; gap: 12px; align-items: end; justify-content: space-between; }
+.life-video h3 { margin: 0 0 8px; font-size: clamp(18px, 1.5vw, 26px); line-height: 1.15; letter-spacing: -.04em; }
+.life-video p { margin: 0; font-size: 10px; line-height: 1.5; color: #737370; }
+.life-link-button { flex-shrink: 0; display: inline-flex; align-items: center; gap: 12px; padding: 11px 12px; border: 1px solid rgba(0,0,0,.08); border-radius: 6px; color: #222; background: #fff; font-size: 12px; transition: background .2s; }
+.life-video:hover .life-link-button, .life-xhs:hover .life-link-button { background: #f2f2ef; }
+.life-xhs { grid-column: 3; grid-row: 2; color: #fff; }
+.life-xhs-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 43%; transition: transform .6s ease; }
+.life-xhs:hover .life-xhs-cover { transform: scale(1.025); }
+.life-xhs::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(transparent, rgba(17,25,7,.8)); pointer-events: none; }
+.life-xhs-icon { color: #fff; background: #ff2442; font-size: 11px; font-weight: 700; }
+.life-xhs-bottom { position: absolute; z-index: 2; left: 16px; right: 16px; bottom: 16px; display: flex; justify-content: space-between; align-items: end; gap: 8px; }
+.life-xhs h3 { margin: 0 0 7px; font-size: 25px; font-weight: 600; line-height: 1.1; letter-spacing: -.035em; }
+.life-xhs p { margin: 0; color: rgba(255,255,255,.85); font-size: 10px; line-height: 1.5; }
+.life-xhs .life-link-button { padding: 9px 12px; font-size: 20px; }
+.life-tile:focus-visible, .life-carousel button:focus-visible { outline: 3px solid #0b8bdb; outline-offset: -4px; }
+.life-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (min-width: 1600px) {
+  .life-album { padding: 20px; }
+  .life-album-top { height: 70px; flex-basis: 70px; }
+  .life-album-copy p, .life-album-action { font-size: 14px; }
+  .life-label { font-size: 11px; }
+  .life-video p, .life-xhs p { font-size: 12px; }
+}
+@media (max-width: 1050px) and (min-width: 761px) {
+  .about-interests .life-grid { height: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 500px 280px; }
+  .life-carousel { grid-column: 1; grid-row: 1; }
+  .life-album { grid-column: 2; grid-row: 1; padding: 18px; }
+  .life-album-top { height: 52px; flex-basis: 52px; }
+  .life-album-art { max-width: 260px; margin: 0 auto; }
+  .life-album-copy { padding-top: 15px; }
+  .life-album-action { margin-top: 16px; }
+  .life-video { grid-column: 1; grid-row: 2; }
+  .life-xhs { grid-column: 2; grid-row: 2; }
+  .life-xhs-cover { object-fit: contain; object-position: right center; }
+  .life-xhs { background: #8b9e3b; }
+}
+@media (max-width: 760px) {
+  .about-interests .life-grid { height: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; gap: 10px; }
+  .life-carousel { grid-column: 1 / -1; grid-row: 1; height: clamp(360px, 95vw, 650px); }
+  .life-album { grid-column: 1; grid-row: 2; padding: 12px; }
+  .life-album-top { height: 48px; flex-basis: 48px; }
+  .life-album-copy { padding-top: 24px; }
+  .life-eyebrow { font-size: 8px; letter-spacing: .07em; margin-bottom: 12px; }
+  .life-album-copy h3 { font-size: 28px; }
+  .life-album-copy p { font-size: 10px; }
+  .life-album-action { margin-top: 22px; padding-top: 14px; font-size: 10px; gap: 4px; }
+  .life-video { grid-column: 1 / -1; grid-row: 3; min-height: 175px; }
+  .life-xhs { grid-column: 2; grid-row: 2; min-height: 390px; }
+  .life-label { top: 12px; left: 12px; padding: 7px 8px; font-size: 8px; }
+  .life-app-icon { top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 8px; }
+  .life-photos-icon svg { width: 28px; height: 28px; }
+  .life-music-icon { font-size: 25px; }
+  .life-xhs-icon { font-size: 9px; }
+  .life-xhs-bottom { left: 12px; right: 12px; bottom: 12px; }
+  .life-xhs h3 { font-size: 21px; }
+  .life-xhs p { font-size: 9px; }
+  .life-xhs .life-link-button { padding: 7px 9px; font-size: 17px; }
+  .life-arrow { opacity: 1; width: 36px; height: 36px; font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .life-slide, .life-arrow, .life-dots button::after, .life-album-art img, .life-xhs-cover { transition: none; }
+}
