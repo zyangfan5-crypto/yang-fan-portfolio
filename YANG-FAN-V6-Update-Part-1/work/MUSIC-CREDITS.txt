@@ -1,0 +1,12 @@
+Background music
+Track: Cat Walk
+Artist: Arulo
+Source: Mixkit — https://mixkit.co/free-stock-music/edm/
+Audio stream: https://assets.mixkit.co/music/371/371.mp3
+Duration: 2:04
+License: Mixkit Stock Music Free License
+License terms: https://mixkit.co/license/modal/musicFree/
+
+The track is used as background music for this portfolio page. It is not presented as the user's own composition.
+The shared site player starts after a visitor clicks Play. It stays mounted during managed internal navigation.
+The bottom-right player remains visible so visitors can start/pause the music manually.
