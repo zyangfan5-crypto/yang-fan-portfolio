@@ -55,20 +55,4 @@ const rotating=document.querySelector('.rotating');
 const words=['project','idea','brand','product'];let word=0;
 if(!reduce&&rotating){const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ';setInterval(()=>{const next=words[++word%words.length];let i=0;const anim=setInterval(()=>{rotating.textContent=next.slice(0,i)+Array.from({length:next.length-i},()=>chars[Math.floor(Math.random()*chars.length)].toLowerCase()).join('');if(i++>=next.length){clearInterval(anim);rotating.textContent=next;rotating.setAttribute('aria-label',next);}},38);},2600);}
 const clock=document.querySelector('#clock');function update(){clock.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date())+' CST';}update();setInterval(update,1000);
-// Portfolio background music: Cat Walk by Arulo (Mixkit Stock Music Free License).
-// Browsers may block autoplay with sound; the fixed player remains available for manual start.
-const audio=document.querySelector('#music'),button=document.querySelector('.music-control');
-audio.src='https://assets.mixkit.co/music/371/371.mp3';
-audio.volume=0.26;
-button.hidden=false;
-button.addEventListener('click',async()=>{
-  if(audio.paused){
-    try{await audio.play();}catch(error){
-      button.querySelector('.music-state').textContent='Tap to play';
-      return;
-    }
-  }else audio.pause();
-});
-function sync(){button.setAttribute('aria-pressed',String(!audio.paused));button.querySelector('.music-state').textContent=audio.paused?'Paused':'Playing';button.querySelector('.play-symbol').textContent=audio.paused?'▶':'Ⅱ';}audio.addEventListener('play',sync);audio.addEventListener('pause',sync);audio.addEventListener('error',()=>{button.querySelector('.music-state').textContent='Unavailable';});
-audio.play().catch(()=>{});
 })();

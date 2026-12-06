@@ -3,11 +3,6 @@ const reveals = document.querySelectorAll('.reveal');
 const cursor = document.querySelector('.cursor');
 const projects = document.querySelectorAll('.project');
 const autoplayVideos = document.querySelectorAll('video[autoplay]');
-const backgroundMusic = document.querySelector('#background-music');
-const soundControl = document.querySelector('.sound-control');
-const soundStatus = soundControl?.querySelector('.sound-status');
-
-if (backgroundMusic) backgroundMusic.volume = .38;
 
 if (header) {
   addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 24), { passive: true });
@@ -44,25 +39,6 @@ document.addEventListener('visibilitychange', () => {
   });
 });
 
-soundControl?.addEventListener('click', async () => {
-  if (backgroundMusic.paused) {
-    try {
-      await backgroundMusic.play();
-      soundControl.setAttribute('aria-pressed', 'true');
-      soundControl.setAttribute('aria-label', '暂停背景音乐');
-      soundControl.classList.add('is-playing');
-      soundStatus.textContent = 'Playing';
-    } catch (_) {
-      soundStatus.textContent = 'Try again';
-    }
-  } else {
-    backgroundMusic.pause();
-    soundControl.setAttribute('aria-pressed', 'false');
-    soundControl.setAttribute('aria-label', '播放背景音乐');
-    soundControl.classList.remove('is-playing');
-    soundStatus.textContent = 'Paused';
-  }
-});
 
 const scrambleCharacters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789]\\`/.@$#&*!<>-_[]{}—=+^?%';
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
