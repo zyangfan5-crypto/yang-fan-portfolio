@@ -1,3 +1,4 @@
+
 /* Persistent music + same-origin iframe routing. No frameworks or build step.
  * The iframe deliberately isolates each page's original CSS and JavaScript.
  * Add future pages to ROUTES and include shell-entry.js in their head.
@@ -9,7 +10,8 @@
     work: {file:'work/index.html', public:'', aliases:['','index.html','work','work/','work/index.html']},
     playground: {file:'playground/index.html', public:'playground/', aliases:['playground','playground/','playground/index.html','playground.html']},
     about: {file:'about/index.html', public:'about/', aliases:['about','about/','about/index.html','about.html']},
-    whizz: {file:'work/whizz/index.html', public:'work/whizz/', aliases:['work/whizz','work/whizz/','work/whizz/index.html','whizz.html']}
+    whizz: {file:'work/whizz/index.html', public:'work/whizz/', aliases:['work/whizz','work/whizz/','work/whizz/index.html','whizz.html']},
+    bip: {file:'work/bip/index.html', public:'work/bip/', aliases:['work/bip','work/bip/','work/bip/index.html','bip.html']}
   };
   const pending = new Set();
   const host = document.querySelector('#page-host');
