@@ -25,4 +25,58 @@
   border-radius: 0 !important;
   background: transparent !important;
 }
+.playground-main .gallery {
+  display: block;
+  columns: 3;
+  column-gap: 16px;
+  font-size: 0;
+}
 
+.playground-main .gallery-row {
+  display: contents;
+}
+
+.playground-main .gallery-item {
+  display: inline-block;
+  vertical-align: top;
+  width: 100%;
+  margin: 0 0 16px;
+  padding: 0;
+  break-inside: avoid;
+}
+
+.playground-main .gallery-media {
+  width: 100%;
+  height: auto !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.playground-main .gallery-media img,
+.playground-main .gallery-media video {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  object-fit: contain;
+  border-radius: 0 !important;
+}
+
+.playground-main .gallery-item figcaption {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .playground-main .gallery {
+    columns: 2;
+  }
+}
+
+@media (max-width: 480px) {
+  .playground-main .gallery {
+    columns: 1;
+  }
+}
