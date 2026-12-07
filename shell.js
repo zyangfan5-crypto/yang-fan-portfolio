@@ -6,11 +6,12 @@
   'use strict';
   const base = new URL('./', document.currentScript.src);
   const ROUTES = {
-    work: {file:'work/index.html?v=yi-1.2', public:'', aliases:['','index.html','work','work/','work/index.html']},
+    work: {file:'work/index.html?v=nexdesk-1.2', public:'', aliases:['','index.html','work','work/','work/index.html']},
     playground: {file:'playground/index.html', public:'playground/', aliases:['playground','playground/','playground/index.html','playground.html']},
     about: {file:'about/index.html', public:'about/', aliases:['about','about/','about/index.html','about.html']},
     whizz: {file:'work/whizz/index.html', public:'work/whizz/', aliases:['work/whizz','work/whizz/','work/whizz/index.html','whizz.html']},
     bip: {file:'work/bip/index.html', public:'work/bip/', aliases:['work/bip','work/bip/','work/bip/index.html','bip.html']},
+    nexdesk: {file:'work/nexdesk/index.html?v=1.2', public:'work/nexdesk/', aliases:['work/nexdesk','work/nexdesk/','work/nexdesk/index.html','nexdesk.html']},
     yixiaochuan: {file:'work/yixiaochuan/index.html?v=1.2', public:'work/yixiaochuan/', aliases:['work/yixiaochuan','work/yixiaochuan/','work/yixiaochuan/index.html','yixiaochuan.html']}
   };
   const pending = new Set();
