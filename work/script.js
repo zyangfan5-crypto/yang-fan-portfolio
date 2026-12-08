@@ -137,10 +137,16 @@ if (workGrid && heroCopy && workHeader) {
   });
 }
 const videos = [...document.querySelectorAll('video')];
+const managedVideos = videos.filter(v=>v.closest('.project-media') || v.closest('.hero-stage') || v.hasAttribute('autoplay'));
+const visible = new Set();
+function prepareVideo(v){let changed=false;v.querySelectorAll('source[data-src]').forEach(source=>{source.src=source.dataset.src;source.removeAttribute('data-src');changed=true;});if(changed)v.load();}
+function syncVideo(v){if(!reduce && !document.hidden && visible.has(v)){prepareVideo(v);v.play().catch(()=>{});}else v.pause();}
 if ('IntersectionObserver' in window) {
- const io=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{if(isIntersecting&&!reduce){target.play().catch(()=>{});}else{target.pause();}}),{threshold:0.08});
- videos.forEach(v=>{v.muted=true; if(reduce)v.removeAttribute('autoplay');io.observe(v);});
-}
+ const near=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{if(isIntersecting && !reduce){prepareVideo(target);near.unobserve(target);}}),{rootMargin:'200px 0px'});
+ const io=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{if(isIntersecting)visible.add(target);else visible.delete(target);syncVideo(target);}),{threshold:0.08});
+ managedVideos.forEach(v=>{v.muted=true;v.removeAttribute('autoplay');if(v.querySelector('source[data-src]'))near.observe(v);io.observe(v);});
+ document.addEventListener('visibilitychange',()=>managedVideos.forEach(syncVideo));
+}else if(!reduce){managedVideos.forEach(v=>{prepareVideo(v);v.play().catch(()=>{});});}
 const rotating=document.querySelector('.rotating');
 const words=['project','idea','brand','product'];let word=0;
 if(!reduce&&rotating){const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ';setInterval(()=>{const next=words[++word%words.length];let i=0;const anim=setInterval(()=>{rotating.textContent=next.slice(0,i)+Array.from({length:next.length-i},()=>chars[Math.floor(Math.random()*chars.length)].toLowerCase()).join('');if(i++>=next.length){clearInterval(anim);rotating.textContent=next;rotating.setAttribute('aria-label',next);}},38);},2600);}

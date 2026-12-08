@@ -28,14 +28,14 @@
     }
     if(stopped||!frameDoc||!isHome()||!frameDoc.querySelector('.hero-stage video'))return finish();
     const video=frameDoc.querySelector('.hero-stage video');
-    // Prepare visible first frame and all six poster images; do not wait for entire videos.
-    const posters=[...new Set([...frameDoc.querySelectorAll('video[poster]')].map(v=>v.poster))];
+    // Only the visible hero is critical; project covers load independently.
+    const posters=video.poster?[video.poster]:[];
     const images=posters.map(url=>new Promise(resolve=>{const im=new child.Image();im.onload=im.onerror=resolve;im.src=url;if(im.complete)resolve();}));
     const videoReady=new Promise(resolve=>{if(video.readyState>=2)return resolve();video.addEventListener('loadeddata',resolve,{once:true});video.addEventListener('error',resolve,{once:true});});
     const fonts=frameDoc.fonts?.ready || Promise.resolve();
     const cssReady=new Promise(resolve=>{if(frameDoc.readyState==='complete'||[...frameDoc.querySelectorAll('link[rel=stylesheet]')].every(l=>l.sheet))return resolve();const poll=setInterval(()=>{if(stopped||frameDoc.readyState==='complete'||[...frameDoc.querySelectorAll('link[rel=stylesheet]')].every(l=>l.sheet)){clearInterval(poll);resolve();}},50);});
-    await Promise.race([Promise.allSettled([videoReady,fonts,cssReady,...images]),sleep(Math.max(0,deadline-performance.now()))]);
-    await sleep(Math.max(0,1650-(performance.now()-start)));
+    await Promise.race([Promise.allSettled([videoReady,fonts,cssReady,...images]),sleep(Math.min(3000,Math.max(0,deadline-performance.now())))]);
+    await sleep(Math.max(0,450-(performance.now()-start)));
     if(stopped||!isHome())return finish();
     cancelAnimationFrame(raf);seed.textContent='YANG FAN';await sleep(130);if(stopped)return;
     // Real elements only; no duplicate icons, text, or player.

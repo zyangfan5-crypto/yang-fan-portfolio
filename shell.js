@@ -6,15 +6,15 @@
   'use strict';
   const base = new URL('./', document.currentScript.src);
   const ROUTES = {
-    work: {file:'work/index.html?v=jiaxing-1.2', public:'', aliases:['','index.html','work','work/','work/index.html']},
-    playground: {file:'playground/index.html', public:'playground/', aliases:['playground','playground/','playground/index.html','playground.html']},
-    about: {file:'about/index.html', public:'about/', aliases:['about','about/','about/index.html','about.html']},
-    whizz: {file:'work/whizz/index.html', public:'work/whizz/', aliases:['work/whizz','work/whizz/','work/whizz/index.html','whizz.html']},
-    bip: {file:'work/bip/index.html', public:'work/bip/', aliases:['work/bip','work/bip/','work/bip/index.html','bip.html']},
-    nexdesk: {file:'work/nexdesk/index.html?v=1.2', public:'work/nexdesk/', aliases:['work/nexdesk','work/nexdesk/','work/nexdesk/index.html','nexdesk.html']},
-    yixiaochuan: {file:'work/yixiaochuan/index.html?v=1.2', public:'work/yixiaochuan/', aliases:['work/yixiaochuan','work/yixiaochuan/','work/yixiaochuan/index.html','yixiaochuan.html']},
-    sigma: {file:'work/sigma/index.html?v=1.4-shell', public:'work/sigma/', aliases:['work/sigma','work/sigma/','work/sigma/index.html','sigma.html']},
-    jiaxing: {file:'work/jiaxing/index.html?v=1.2-shell', public:'work/jiaxing/', aliases:['work/jiaxing','work/jiaxing/','work/jiaxing/index.html','jiaxing.html']}
+    work: {file:'work/index.html?v=perf-1', public:'', aliases:['','index.html','work','work/','work/index.html']},
+    playground: {file:'playground/index.html?v=perf-1', public:'playground/', aliases:['playground','playground/','playground/index.html','playground.html']},
+    about: {file:'about/index.html?v=perf-1', public:'about/', aliases:['about','about/','about/index.html','about.html']},
+    whizz: {file:'work/whizz/index.html?v=perf-1', public:'work/whizz/', aliases:['work/whizz','work/whizz/','work/whizz/index.html','whizz.html']},
+    bip: {file:'work/bip/index.html?v=perf-1', public:'work/bip/', aliases:['work/bip','work/bip/','work/bip/index.html','bip.html']},
+    nexdesk: {file:'work/nexdesk/index.html?v=perf-1', public:'work/nexdesk/', aliases:['work/nexdesk','work/nexdesk/','work/nexdesk/index.html','nexdesk.html']},
+    yixiaochuan: {file:'work/yixiaochuan/index.html?v=perf-1', public:'work/yixiaochuan/', aliases:['work/yixiaochuan','work/yixiaochuan/','work/yixiaochuan/index.html','yixiaochuan.html']},
+    sigma: {file:'work/sigma/index.html?v=perf-1', public:'work/sigma/', aliases:['work/sigma','work/sigma/','work/sigma/index.html','sigma.html']},
+    jiaxing: {file:'work/jiaxing/index.html?v=perf-1', public:'work/jiaxing/', aliases:['work/jiaxing','work/jiaxing/','work/jiaxing/index.html','jiaxing.html']}
   };
   const pending = new Set();
   const host = document.querySelector('#page-host');
@@ -56,6 +56,21 @@
   }
   function publicURL(route) { return new URL(ROUTES[route.key].public + route.hash, base).href; }
   let active = null, ready = false, targetScroll = null, frame;
+  let progressTimer, progressTimeout;
+  const prefetched=new Set();
+  function stopProgress(){clearTimeout(progressTimer);clearTimeout(progressTimeout);host.classList.remove('yf-route-loading');}
+  function startProgress(){stopProgress();progressTimer=setTimeout(()=>{if(!ready && !document.documentElement.classList.contains('yf-origin-pending'))host.classList.add('yf-route-loading');},180);progressTimeout=setTimeout(stopProgress,12000);}
+  function prefetch(href){
+    const connection=navigator.connection;
+    if(connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType||'') || document.hidden)return;
+    let route;try{route=resolve(new URL(href,base));}catch(_){return;}
+    if(!route || route.key==='pending' || route.key===active?.key)return;
+    const src=new URL(ROUTES[route.key].file,base).href;
+    if(prefetched.has(src)||prefetched.size>=4)return;
+    const link=document.createElement('link');if(!link.relList?.supports('prefetch'))return;
+    prefetched.add(src);link.rel='prefetch';link.href=src;document.head.append(link);
+    link.addEventListener('error',()=>{prefetched.delete(src);link.remove();},{once:true});
+  }
   try { history.scrollRestoration = 'manual'; } catch (_) {}
   const params = new URLSearchParams(location.search);
   const fromDirect = params.get('page');
@@ -92,7 +107,7 @@
     active=route; targetScroll=saved;
     if (same && ready) {scrollWithin(route,saved,mode==='push');return;}
     if (same && !ready && frame) return;
-    ready=false;
+    ready=false; startProgress();
     const src=new URL(ROUTES[route.key].file,base).href;
     if (!frame) {
       frame=document.createElement('iframe');
@@ -114,7 +129,7 @@
     if (!d || !loaded || loaded.key!==active?.key) return;
     updateScrollbar();
     if (boundDocument===d && ready) return;
-    boundDocument=d; ready=true; document.title=d.title || 'YANG FAN — Portfolio';
+    boundDocument=d; ready=true; stopProgress(); document.title=d.title || 'YANG FAN — Portfolio';
     w.addEventListener('resize',updateScrollbar,{passive:true});
     w.addEventListener('pagehide',()=>{if(boundDocument===d) ready=false;});
     scrollWithin(active,targetScroll,false);
@@ -122,6 +137,7 @@
     if (d.fonts?.ready) d.fonts.ready.then(updateScrollbar).catch(()=>{});
   }
   window.YFPortfolio={
+    prefetch,
     navigate(href){
       const route=resolve(new URL(href,base));
       if (!route) return false;

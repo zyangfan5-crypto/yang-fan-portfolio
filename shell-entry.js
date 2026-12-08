@@ -17,6 +17,10 @@
         if (window.parent.YFPortfolio) { a.target='_blank'; a.rel='noopener noreferrer'; }
       } catch (_) { /* External embedding is not controlled by the portfolio shell. */ }
     }, true);
+    let hoverTimer, hoverLink;
+    document.addEventListener('pointerover',event=>{if(event.pointerType==='touch')return;const a=event.target.closest?.('a[href]');if(a===hoverLink)return;clearTimeout(hoverTimer);hoverLink=a;if(a)hoverTimer=setTimeout(()=>{try{window.parent.YFPortfolio?.prefetch(a.href);}catch(_){}},120);});
+    document.addEventListener('pointerout',event=>{if(hoverLink && !hoverLink.contains(event.relatedTarget)){clearTimeout(hoverTimer);hoverLink=null;}});
+    document.addEventListener('focusin',event=>{const a=event.target.closest?.('a[href]');if(a?.matches(':focus-visible'))try{window.parent.YFPortfolio?.prefetch(a.href);}catch(_){}});
     document.addEventListener('DOMContentLoaded', () => {
       try { window.parent.YFPortfolio?.ready(window); } catch (_) {}
     }, {once:true});
