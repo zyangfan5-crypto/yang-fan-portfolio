@@ -1,0 +1,12 @@
+/* Small, isolated additions; no modifications to existing layout or animation rules. */
+.yf-scroll-hint{position:absolute;left:50%;top:82%;transform:translate(-50%,-50%);display:inline-flex;flex-direction:column;align-items:center;gap:5px;color:#737373;font:500 10px/1.3 Arial,sans-serif;letter-spacing:.11em;white-space:nowrap;z-index:2;text-decoration:none;padding:8px 12px;opacity:.78;transition:opacity .2s;}
+.yf-scroll-hint[hidden]{display:none!important}.yf-scroll-hint:hover,.yf-scroll-hint:focus-visible{opacity:1}.yf-scroll-hint svg{animation:yf-scroll-breathe 2.6s ease-in-out infinite;will-change:transform,opacity}.yf-scroll-hint[data-offscreen] svg{animation-play-state:paused;}
+@keyframes yf-scroll-breathe{0%,100%{transform:translateY(-2px);opacity:.35}50%{transform:translateY(4px);opacity:.95}}
+@media(max-width:600px){.yf-scroll-hint{top:auto;bottom:120px;left:auto;right:var(--gutter,14px);transform:none;font-size:9px;padding:5px 4px}.yf-scroll-hint svg{width:17px;height:17px}}
+@media(prefers-reduced-motion:reduce){.yf-scroll-hint svg{animation:none;opacity:.75}}
+.yf-contact-options{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:100%;font-size:13px;line-height:1.4;}
+.yf-email-line{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;color:#666;max-width:100%;}
+.yf-email-address{user-select:text;-webkit-user-select:text;overflow-wrap:anywhere;font-size:13px;letter-spacing:0;}
+.yf-copy-email{display:inline-flex;align-items:center;gap:5px;border:0;padding:3px 6px;background:transparent;color:#666;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap;}
+.yf-copy-email[hidden]{display:none}.yf-copy-email:hover,.yf-webmail:hover{color:#191919}.yf-webmail{font-size:11px;color:#777;text-decoration:underline;text-underline-offset:3px;}
+.yf-copy-status{position:absolute;top:100%;margin-top:6px;left:0;right:0;text-align:center;font-size:11px;color:#555;pointer-events:none;}

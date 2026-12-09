@@ -1,0 +1,20 @@
+---
+layout: null
+---
+{%- assign allowed = '.jpg,.jpeg,.png,.webp,.gif,.avif' | split: ',' -%}
+{%- assign sorted = site.static_files | sort: 'path' | reverse -%}
+[
+{%- assign first = true -%}
+{%- for file in sorted -%}
+  {%- assign prefix = file.path | slice: 0, 20 -%}
+  {%- assign ext = file.extname | downcase -%}
+  {%- if prefix == '/playground/uploads/' and allowed contains ext -%}
+    {%- assign name = file.path | remove_first: '/playground/uploads/' -%}
+    {%- unless name contains '/' -%}
+      {%- unless first -%},{%- endunless -%}
+      {{- name | jsonify -}}
+      {%- assign first = false -%}
+    {%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}
+]
